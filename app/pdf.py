@@ -6,6 +6,7 @@ import tempfile
 from typing import Any
 import pikepdf
 import pypdf
+from pikepdf.models.encryption import EncryptionMethod
 from . import contract
 from .base import BaseHandler
 from .registry import register
@@ -162,6 +163,9 @@ def _read_bytes_head(path: str) -> bytes:
     with open(path, 'rb') as fh:
         return fh.read()
 
+def _permissions_from_p(p: int) -> pikepdf.Permissions:
+    return pikepdf.Permissions(print_lowres=bool(p & 4), modify_other=bool(p & 8), extract=bool(p & 16), modify_annotation=bool(p & 32), modify_form=bool(p & 64), accessibility=bool(p & 512), modify_assembly=bool(p & 1024), print_highres=bool(p & 2048))
+
 @register
 class PdfHandler(BaseHandler):
     format = contract.FORMAT_PDF
@@ -173,6 +177,17 @@ class PdfHandler(BaseHandler):
             raise ValueError('empty file: 0 bytes')
         warnings: list[str] = []
         data = _read_bytes_head(path)
+        if b'/Encrypt' in data:
+            try:
+                encrypted_pdf = pikepdf.open(path)
+            except pikepdf.PasswordError as exc:
+                raise ValueError('encrypted PDF: password required') from exc
+            except Exception as exc:
+                raise ValueError(f'cannot open encrypted PDF: {type(exc).__name__}: {exc}') from exc
+            if encrypted_pdf.is_encrypted:
+                with encrypted_pdf:
+                    return self._extract_encrypted(encrypted_pdf)
+            encrypted_pdf.close()
         try:
             reader = pypdf.PdfReader(path)
         except contract.ContractError:
@@ -236,6 +251,43 @@ class PdfHandler(BaseHandler):
 
     def _not_found_fields(self) -> list[dict[str, Any]]:
         return [contract.field(k, lbl, contract.NOT_FOUND) for k, lbl in self.field_spec()]
+
+    def _extract_encrypted(self, pdf: pikepdf.Pdf) -> tuple[list[dict[str, Any]], list[str]]:
+        warnings: list[str] = []
+        info: dict[str, str] = {}
+        try:
+            docinfo = pdf.docinfo
+        except Exception as exc:
+            raise ValueError(f'cannot read /Info: {exc}') from exc
+        for key, info_key in INFO_FIELDS:
+            try:
+                raw = docinfo.get(info_key)
+            except Exception:
+                continue
+            value = _field_value(key, raw)
+            if value:
+                info[key] = value
+        xmp: dict[str, str] = {}
+        try:
+            with pdf.open_metadata() as meta:
+                for key, xmp_key in XMP_FIELDS:
+                    try:
+                        raw = meta.get(xmp_key)
+                    except Exception:
+                        continue
+                    value = _field_value(key, raw)
+                    if value and key not in xmp:
+                        xmp[key] = value
+        except Exception as exc:
+            warnings.append(f'xmp_not_read: {type(exc).__name__}: {exc}')
+        attachments: list[dict[str, Any]] = []
+        try:
+            attachments = find_attachments(pdf)
+        except Exception as exc:
+            warnings.append(f'attachments_not_read: {type(exc).__name__}: {exc}')
+        fields = self._merge(info, xmp)
+        warnings.extend(self._attachment_warnings(attachments))
+        return (fields, warnings)
 
     def _merge(self, info: dict[str, str], xmp: dict[str, str]) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
@@ -319,6 +371,29 @@ class PdfHandler(BaseHandler):
                 continue
 
     @staticmethod
+    def _encryption_copy(pdf: pikepdf.Pdf) -> tuple[pikepdf.Encryption, int, EncryptionMethod]:
+        info = pdf.encryption
+        method = info.stream_method
+        aes = method in (EncryptionMethod.aes, EncryptionMethod.aesv3)
+        r = int(info.R)
+        if aes and r < 4:
+            r = 4
+        if not aes and r < 2:
+            r = 2
+        if r > 6:
+            r = 6
+        encrypt_metadata = True
+        try:
+            crypt = pdf.trailer.get('/Encrypt')
+            if crypt is not None and '/EncryptMetadata' in crypt:
+                encrypt_metadata = bool(crypt['/EncryptMetadata'])
+        except Exception:
+            encrypt_metadata = True
+        password = bytes(info.user_password or b'')
+        encryption = pikepdf.Encryption(user=password, owner=password, R=r, aes=aes, metadata=bool(aes and encrypt_metadata), allow=_permissions_from_p(int(info.P)))
+        return (encryption, r, method)
+
+    @staticmethod
     def _residue(path: str) -> list[str]:
         residue: list[str] = []
         try:
@@ -364,15 +439,20 @@ class PdfHandler(BaseHandler):
         if os.path.abspath(out) == os.path.abspath(path):
             raise ValueError('out_path совпадает с исходным файлом: оригинал не перезаписывается')
         try:
-            reader = pypdf.PdfReader(path)
-        except Exception as exc:
-            raise ValueError(f'cannot open PDF for cleaning: {type(exc).__name__}: {exc}') from exc
-        if reader.is_encrypted:
-            raise ValueError('encrypted PDF: password required, очистка невозможна')
-        try:
             pdf = pikepdf.open(path)
+        except pikepdf.PasswordError as exc:
+            raise ValueError('encrypted PDF: password required, очистка невозможна') from exc
         except Exception as exc:
             raise ValueError(f'cannot open PDF for cleaning: {type(exc).__name__}: {exc}') from exc
+        encryption = None
+        want_r = None
+        want_method = None
+        try:
+            if pdf.is_encrypted:
+                encryption, want_r, want_method = self._encryption_copy(pdf)
+        except Exception as exc:
+            pdf.close()
+            raise ValueError(f'cannot reproduce encryption: {type(exc).__name__}: {exc}') from exc
         directory = os.path.dirname(os.path.abspath(out)) or '.'
         os.makedirs(directory, exist_ok=True)
         fd, tmp = tempfile.mkstemp(prefix='.clean-', suffix='.tmp', dir=directory)
@@ -380,7 +460,7 @@ class PdfHandler(BaseHandler):
         try:
             with pdf:
                 self._strip_metadata(pdf)
-                pdf.save(tmp, object_stream_mode=pikepdf.ObjectStreamMode.disable, linearize=False, compress_streams=True)
+                pdf.save(tmp, object_stream_mode=pikepdf.ObjectStreamMode.disable, linearize=False, compress_streams=True, encryption=encryption)
             try:
                 os.chmod(tmp, os.stat(path).st_mode & 511)
             except OSError:
@@ -400,6 +480,18 @@ class PdfHandler(BaseHandler):
             except OSError:
                 pass
             raise ValueError(f'cleaned output is not a readable PDF: {type(exc).__name__}: {exc}') from exc
+        if want_r is not None:
+            try:
+                with pikepdf.open(out) as check:
+                    got = check.encryption
+                    if not check.is_encrypted or int(got.R) != want_r or got.stream_method != want_method:
+                        raise ValueError(f'R={int(got.R)} method={got.stream_method}, expected R={want_r} method={want_method}')
+            except Exception as exc:
+                try:
+                    os.unlink(out)
+                except OSError:
+                    pass
+                raise ValueError(f'cleaned output encryption mismatch: {type(exc).__name__}: {exc}') from exc
         before = {item['key']: item for item in fields if item['status'] == contract.FOUND}
         after = {item['key']: item for item in after_fields if item['status'] == contract.FOUND}
         out_fields: list[dict[str, Any]] = []
