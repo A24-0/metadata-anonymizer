@@ -1,0 +1,186 @@
+{
+  "generated": "2026-11-18",
+  "tool_versions": {
+    "exiftool": "13.55 (Homebrew, /opt/homebrew/bin/exiftool)",
+    "pillow": "13.0.0",
+    "pikepdf": "10.18.2",
+    "pymupdf": "1.28.2"
+  },
+  "note": "expected.before — что ОБЯЗАН показать отчёт сервиса до очистки (поле: значение либо группы). expected.after — чего НЕ должно остаться после очистки. clean — файл без метаданных, используется как контроль.",
+  "files": {
+    "01_jpg_full.jpg": {
+      "purpose": "JPG с полным набором целевых метаданных в EXIF + XMP",
+      "size_bytes": 154949,
+      "before": {
+        "EXIF:Artist": "Иванов Иван Иванович",
+        "EXIF:Copyright": "(c) 2026 Kiber-HiH",
+        "EXIF:ImageDescription": "Служебная фотография объекта, тестовый кадр",
+        "EXIF:Software": "Adobe Photoshop 25.0",
+        "EXIF:Make": "Canon",
+        "EXIF:Model": "Canon EOS R5",
+        "EXIF:SerialNumber": "CN1234567890",
+        "EXIF:LensModel": "RF24-70mm F2.8 L IS USM",
+        "EXIF:DateTimeOriginal": "2024:07:15 14:32:11",
+        "EXIF:CreateDate": "2024:07:15 14:32:11",
+        "EXIF:ModifyDate": "2024:09:01 09:15:00",
+        "EXIF:GPSLatitude": "55 deg 45' 20.97\" N",
+        "EXIF:GPSLongitude": "37 deg 37' 2.28\" E",
+        "EXIF:GPSAltitude": "156.5 m Above Sea Level",
+        "EXIF:GPSDateStamp": "2024:07:15",
+        "EXIF:GPSTimeStamp": "11:32:11",
+        "EXIF:XPComment": "Внутренний комментарий заказчика",
+        "XMP-dc:Creator": "Иванов Иван Иванович",
+        "XMP-dc:Rights": "(c) 2026 ООО \"Кибер-ХиХ\"",
+        "XMP-dc:Description": "Служебная фотография объекта, тестовый кадр",
+        "XMP-xmp:CreatorTool": "Adobe Photoshop 25.0 (Macintosh)",
+        "XMP-xmp:CreateDate": "2024:07:15 14:32:11",
+        "XMP-xmp:ModifyDate": "2024:09:01 09:15:00"
+      },
+      "after_must_be_absent": ["EXIF:Artist", "EXIF:Copyright", "EXIF:Software", "EXIF:DateTimeOriginal", "EXIF:GPS*", "XMP:*"],
+      "must_survive": ["файл открывается, 800x600, JPEG"]
+    },
+    "02_jpg_clean.jpg": {
+      "purpose": "JPG без метаданных (контроль — очистка не должна ничего ломать и не должна падать)",
+      "size_bytes": 144845,
+      "before": {},
+      "after_must_be_absent": ["любые целевые поля"],
+      "must_survive": ["файл открывается"]
+    },
+    "03_png_text.png": {
+      "purpose": "PNG с текстовыми чанками tEXt/iTXt",
+      "size_bytes": 6069,
+      "before": {
+        "PNG:Author": "Петров Пётр Петрович",
+        "PNG:Copyright": "(c) 2026 Kiber-HiH",
+        "PNG:Description": "Скриншот интерфейса личного кабинета",
+        "PNG:Software": "GIMP 2.10.36",
+        "PNG:CreationTime": "2024:07:15 14:32:11"
+      },
+      "after_must_be_absent": ["PNG:Author", "PNG:Copyright", "PNG:Description", "PNG:Software", "PNG:CreationTime"],
+      "must_survive": ["файл открывается, 640x480"]
+    },
+    "04_png_clean.png": {
+      "purpose": "PNG без текстовых чанков (контроль)",
+      "size_bytes": 5731,
+      "before": {},
+      "after_must_be_absent": ["любые целевые поля"],
+      "must_survive": ["файл открывается"]
+    },
+    "05_pdf_full.pdf": {
+      "purpose": "PDF с /Info (9 полей) + XMP-пакет",
+      "size_bytes": 3714,
+      "before": {
+        "PDF:Title": "Договор оказания услуг № 42-ТЕСТ",
+        "PDF:Author": "Сидоров Сидор Сидорович",
+        "PDF:Creator": "Microsoft Word 2021",
+        "PDF:Producer": "Adobe Acrobat Pro 24.1",
+        "PDF:CreationDate": "2024:07:15 14:32:11+03:00",
+        "PDF:ModDate": "2024:09:01 09:15:00+03:00",
+        "PDF:Subject": "Служебный PDF для проверки очистки метаданных",
+        "PDF:Keywords": "договор, тест, конфиденциально",
+        "XMP-dc:Title": "Договор оказания услуг № 42-ТЕСТ",
+        "XMP-dc:Creator": "Сидоров Сидор Сидорович",
+        "XMP-xmp:CreateDate": "2024:07:15T14:32:11+03:00",
+        "XMP-xmp:ModifyDate": "2024:09:01T09:15:00+03:00"
+      },
+      "after_must_be_absent": ["PDF:Author", "PDF:Creator", "PDF:Producer", "PDF:CreationDate", "PDF:ModDate", "PDF:Title", "PDF:Subject", "PDF:Keywords", "XMP:*"],
+      "must_survive": ["файл открывается, 2 страницы, текст читается"]
+    },
+    "06_pdf_clean.pdf": {
+      "purpose": "PDF без /Info и без XMP (контроль)",
+      "size_bytes": 1242,
+      "before": {},
+      "after_must_be_absent": ["любые целевые поля"],
+      "must_survive": ["файл открывается, 2 страницы"]
+    },
+    "07_pdf_embedded.pdf": {
+      "purpose": "PDF с /Info + XMP + вложением /EmbeddedFiles (secret_note.txt, 208 байт)",
+      "size_bytes": 4563,
+      "before": {
+        "PDF:Author": "Сидоров Сидор Сидорович",
+        "PDF:Producer": "Adobe Acrobat Pro 24.1",
+        "вложения": "secret_note.txt"
+      },
+      "after_must_be_absent": ["PDF:Author", "PDF:Creator", "PDF:Producer", "PDF:Title", "PDF:Subject", "PDF:Keywords", "XMP:*"],
+      "must_survive": ["файл открывается", "вложение secret_note.txt на месте, 208 байт, содержимое не изменено"],
+      "attachments": {"secret_note.txt": 208}
+    },
+    "08a_jpg_empty_artist.jpg": {
+      "purpose": "JPG, тег Artist присутствует, но значение пустое (0 символов)",
+      "size_bytes": 145007,
+      "before": {"EXIF:Artist": "(пустая строка, тег есть)", "EXIF:Make": "Canon", "EXIF:Model": "Canon EOS R5"},
+      "after_must_be_absent": ["EXIF:Artist (тега быть не должно)"],
+      "must_survive": ["файл открывается"]
+    },
+    "08b_jpg_space_artist.jpg": {
+      "purpose": "JPG, Artist = три пробела (ловушка: trim-проверка «непустое значение» пропустит тег)",
+      "size_bytes": 145007,
+      "before": {"EXIF:Artist": "(3 пробела, string[4])", "EXIF:Make": "Canon"},
+      "after_must_be_absent": ["EXIF:Artist (тега быть не должно, даже если значение — пробелы)"],
+      "must_survive": ["файл открывается"]
+    },
+    "09_jpg_gps_two_places.jpg": {
+      "purpose": "GPS в двух местах с РАЗНЫМИ значениями: EXIF 55.755826/37.617300, XMP 59.934280/30.335098",
+      "size_bytes": 147969,
+      "before": {
+        "EXIF:GPSLatitude": "55 deg 45' 20.97\" N",
+        "EXIF:GPSLongitude": "37 deg 37' 2.28\" E",
+        "XMP-exif:GPSLatitude": "59 deg 56' 3.41\" N",
+        "XMP-exif:GPSLongitude": "30 deg 20' 6.35\" E"
+      },
+      "after_must_be_absent": ["EXIF:GPSLatitude", "EXIF:GPSLongitude", "XMP-exif:GPS*"],
+      "must_survive": ["файл открывается"]
+    },
+    "10_jpg_xmp_only.jpg": {
+      "purpose": "Метаданные ТОЛЬКО в XMP APP1, EXIF-блока нет вообще",
+      "size_bytes": 146026,
+      "before": {
+        "XMP-dc:Creator": "XMP-Only Автор",
+        "XMP-dc:Rights": "(c) 2026 XMP Only Ltd",
+        "XMP-dc:Description": "Метаданные только в XMP-пакете",
+        "XMP-xmp:CreatorTool": "XMP-Only Writer 2.0",
+        "XMP-exif:GPSLatitude": "55 deg 45' 20.98\" N"
+      },
+      "after_must_be_absent": ["XMP:*", "любые EXIF-теги"],
+      "must_survive": ["файл открывается (после удаления единственного APP1 сегмента изображение не должно пострадать)"]
+    },
+    "11_jpg_20mb_exact.jpg": {
+      "purpose": "Ровно 20 МиБ (20971520 байт) — верхняя граница допуска, должна ПРОЙТИ",
+      "size_bytes": 20971520,
+      "before": {"EXIF:Artist": "Иванов Иван Иванович", "EXIF:GPSLatitude": "55 deg 45' 20.97\" N"},
+      "after_must_be_absent": ["EXIF:Artist", "EXIF:GPS*", "XMP:*"],
+      "must_survive": ["файл открывается, 800x600"]
+    },
+    "12_jpg_20mb_plus.jpg": {
+      "purpose": "20 МиБ + 1 КиБ (20972544 байт) — за границей, должен быть ОТКЛОНЁН (зона напарника)",
+      "size_bytes": 20972544,
+      "before": {"EXIF:Artist": "Иванов Иван Иванович"},
+      "after_must_be_absent": ["—"],
+      "must_survive": ["ожидаемая реакция: понятная ошибка про размер, файл НЕ очищается молча"]
+    },
+    "14_empty.jpg": {
+      "purpose": "Пустой файл 0 байт",
+      "size_bytes": 0,
+      "before": {},
+      "after_must_be_absent": ["—"],
+      "must_survive": ["ожидаемая реакция: ошибка «пустой файл», не падение сервиса"],
+      "exiftool_behaviour": "Error : File is empty (rc=0!)"
+    },
+    "15_truncated.jpg": {
+      "purpose": "JPG, обрезан на 1/3 (все метаданные на месте, изображение битое)",
+      "size_bytes": 51635,
+      "before": {"EXIF:Artist": "Иванов Иван Иванович"},
+      "after_must_be_absent": ["—"],
+      "must_survive": ["ожидаемая реакция: ошибка декодирования или явное предупреждение; НЕ отдавать «успешно очищенный» битый файл"],
+      "note": "exiftool читает метаданные без ошибок, Pillow: OSError image file is truncated"
+    },
+    "16_corrupt.jpg": {
+      "purpose": "SOI + мусор: сигнатура JPEG есть, структуры нет",
+      "size_bytes": 4107,
+      "before": {},
+      "after_must_be_absent": ["—"],
+      "must_survive": ["ожидаемая реакция: ошибка формата"],
+      "exiftool_behaviour": "Warning: JPEG format error, File Type: JPEG — то есть exiftool считает файл JPEG"
+    }
+  }
+}
