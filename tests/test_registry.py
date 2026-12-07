@@ -67,7 +67,7 @@ def test_get_handler_types(tmp_path):
 
 def test_describe_shape():
     d = registry.describe()
-    assert set(d["formats"]) == {"jpeg", "png", "pdf"}
+    assert set(d["formats"]) == {"jpeg", "png", "pdf", "docx"}
     assert len(d["formats"]["pdf"]["fields"]) == 9
     assert len(d["formats"]["jpeg"]["fields"]) == 11
     assert d["formats"]["jpeg"]["handler"] == "JpegHandler"

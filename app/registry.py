@@ -38,6 +38,13 @@ def detect_format(path: str | os.PathLike[str]) -> str:
     fmt = _sniff(head)
     if fmt is not None:
         return fmt
+    if head.startswith(b'PK\x03\x04'):
+        try:
+            with zipfile.ZipFile(p) as zf:
+                if 'word/document.xml' in zf.namelist():
+                    return contract.FORMAT_DOCX
+        except (zipfile.BadZipFile, OSError):
+            pass
     ext = os.path.splitext(p)[1].lower()
     fallback = EXTENSION_MAP.get(ext)
     if fallback is not None:
