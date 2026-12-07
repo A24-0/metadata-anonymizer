@@ -16,9 +16,19 @@ sys.path.insert(0, ROOT)
 import app  # noqa: E402
 from app import contract, registry  # noqa: E402
 
-TESTDATA = os.path.expanduser("~/.hermes/cache/scratch/kiber_testdata")
+TESTDATA = os.path.abspath(
+    os.environ.get("KIBER_TESTDATA") or os.path.join(ROOT, "var", "fixtures")
+)
 VAR = os.path.join(ROOT, "var")
 os.makedirs(VAR, exist_ok=True)
+
+if not os.path.isdir(TESTDATA) or len(os.listdir(TESTDATA)) < 16:
+    import subprocess
+
+    subprocess.run(
+        [sys.executable, os.path.join(ROOT, "scripts", "make_fixtures.py"), "--out", TESTDATA],
+        check=True,
+    )
 
 
 def head(title: str) -> None:
