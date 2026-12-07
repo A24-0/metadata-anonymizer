@@ -713,7 +713,7 @@ class JpegHandler(BaseHandler):
                 fields.append(contract.field(key, label, contract.FOUND, after[key]['value']))
                 still_present.append(key)
             elif had:
-                fields.append(contract.field(key, label, contract.REMOVED, None))
+                fields.append(contract.field(key, label, contract.REMOVED, None, old_value=before[key]['value']))
             elif has:
                 fields.append(contract.field(key, label, contract.FOUND, after[key]['value']))
                 still_present.append(f'{key}(появилось после очистки)')

@@ -503,7 +503,7 @@ class PdfHandler(BaseHandler):
                 out_fields.append(contract.field(key, label, contract.FOUND, after[key]['value']))
                 still.append(key)
             elif had:
-                out_fields.append(contract.field(key, label, contract.REMOVED))
+                out_fields.append(contract.field(key, label, contract.REMOVED, None, old_value=before[key]['value']))
             elif has:
                 out_fields.append(contract.field(key, label, contract.FOUND, after[key]['value']))
                 still.append(f'{key}(появилось после очистки)')

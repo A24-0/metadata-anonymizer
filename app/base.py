@@ -36,11 +36,12 @@ class BaseHandler:
         name, size = (self.name_of(p), self.size_of(p))
         try:
             fields, warnings = self._clean(p, out_path)
-            return contract.build_result(name, self.format, size, fields, warnings)
+            fields = list(fields)
+            return contract.build_result(name, self.format, size, fields, warnings, report=True)
         except contract.ContractError:
             raise
         except Exception as exc:
-            return contract.error_result(name, self.format, size, self._describe_exc(exc))
+            return contract.error_result(name, self.format, size, self._describe_exc(exc), with_report=True)
 
     def _extract(self, path: str) -> tuple[Iterable[Mapping[str, Any]], list[str]]:
         raise NotImplementedError(f'{type(self).__name__}._extract is not implemented')
@@ -78,7 +79,7 @@ class StubHandler(BaseHandler):
         out = []
         for item in self._stub_fields():
             if item['status'] == contract.FOUND:
-                out.append({**item, 'status': contract.REMOVED, 'value': None})
+                out.append({**item, 'status': contract.REMOVED, 'value': None, 'old_value': item['value']})
             else:
                 out.append(item)
         warnings = self._stub_warnings() + [f'{contract.WARN_STUB_PREFIX} clean: файл не изменён, out_path={(os.fspath(out_path) if out_path else None)!r}']

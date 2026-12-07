@@ -97,7 +97,7 @@ def clean_plan(fields: Iterable[Mapping[str, Any]], warnings: Iterable[str], out
     kept = 0
     for item in fields:
         if item.get('status') == contract.FOUND:
-            plan.append({**item, 'status': contract.REMOVED, 'value': None})
+            plan.append({**item, 'status': contract.REMOVED, 'value': None, 'old_value': item.get('value')})
             would_remove += 1
         else:
             plan.append(dict(item))
