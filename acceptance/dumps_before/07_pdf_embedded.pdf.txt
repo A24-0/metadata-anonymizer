@@ -1,0 +1,31 @@
+# exiftool -a -G1 -s /Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata/07_pdf_embedded.pdf
+[ExifTool]      ExifToolVersion                 : 13.55
+[System]        FileName                        : 07_pdf_embedded.pdf
+[System]        Directory                       : /Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata
+[System]        FileSize                        : 4.6 kB
+[System]        FileModifyDate                  : 2026:11:18 16:39:29+03:00
+[System]        FileAccessDate                  : 2026:11:18 16:40:07+03:00
+[System]        FileInodeChangeDate             : 2026:11:18 16:39:29+03:00
+[System]        FilePermissions                 : -rw-r--r--
+[File]          FileType                        : PDF
+[File]          FileTypeExtension               : pdf
+[File]          MIMEType                        : application/pdf
+[PDF]           PDFVersion                      : 1.7
+[PDF]           Linearized                      : No
+[PDF]           Author                          : Сидоров Сидор Сидорович
+[PDF]           CreateDate                      : 2024:07:15 14:32:11+03:00
+[PDF]           Creator                         : Microsoft Word 2021
+[PDF]           Keywords                        : договор, тест, конфиденциально
+[PDF]           ModifyDate                      : 2024:09:01 09:15:00+03:00
+[PDF]           Producer                        : Adobe Acrobat Pro 24.1
+[PDF]           Subject                         : Служебный PDF для проверки очистки метаданных
+[PDF]           Title                           : Договор оказания услуг № 42-ТЕСТ
+[PDF]           PageCount                       : 2
+[XMP-x]         XMPToolkit                      : pikepdf
+[XMP-dc]        Title                           : Договор оказания услуг № 42-ТЕСТ
+[XMP-dc]        Creator                         : Сидоров Сидор Сидорович
+[XMP-dc]        Description                     : Служебный PDF для проверки очистки метаданных
+[XMP-pdf]       Keywords                        : договор, тест, конфиденциально
+[XMP-xmp]       CreatorTool                     : Microsoft Word 2021
+[XMP-xmp]       CreateDate                      : 2024:07:15 14:32:11+03:00
+[XMP-xmp]       ModifyDate                      : 2024:09:01 09:15:00+03:00

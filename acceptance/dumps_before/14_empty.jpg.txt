@@ -1,0 +1,10 @@
+# exiftool -a -G1 -s /Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata/14_empty.jpg
+[ExifTool]      ExifToolVersion                 : 13.55
+[ExifTool]      Error                           : File is empty
+[System]        FileName                        : 14_empty.jpg
+[System]        Directory                       : /Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata
+[System]        FileSize                        : 0 bytes
+[System]        FileModifyDate                  : 2026:11:18 16:39:30+03:00
+[System]        FileAccessDate                  : 2026:11:18 16:39:30+03:00
+[System]        FileInodeChangeDate             : 2026:11:18 16:39:30+03:00
+[System]        FilePermissions                 : -rw-r--r--

@@ -1,0 +1,15 @@
+# exiftool -a -G1 -s /Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata/06_pdf_clean.pdf
+[ExifTool]      ExifToolVersion                 : 13.55
+[System]        FileName                        : 06_pdf_clean.pdf
+[System]        Directory                       : /Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata
+[System]        FileSize                        : 1242 bytes
+[System]        FileModifyDate                  : 2026:11:18 16:39:54+03:00
+[System]        FileAccessDate                  : 2026:11:18 16:39:54+03:00
+[System]        FileInodeChangeDate             : 2026:11:18 16:39:54+03:00
+[System]        FilePermissions                 : -rw-r--r--
+[File]          FileType                        : PDF
+[File]          FileTypeExtension               : pdf
+[File]          MIMEType                        : application/pdf
+[PDF]           PDFVersion                      : 1.7
+[PDF]           Linearized                      : No
+[PDF]           PageCount                       : 2

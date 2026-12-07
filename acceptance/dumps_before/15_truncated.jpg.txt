@@ -1,0 +1,66 @@
+# exiftool -a -G1 -s /Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata/15_truncated.jpg
+[ExifTool]      ExifToolVersion                 : 13.55
+[System]        FileName                        : 15_truncated.jpg
+[System]        Directory                       : /Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata
+[System]        FileSize                        : 52 kB
+[System]        FileModifyDate                  : 2026:11:18 16:39:30+03:00
+[System]        FileAccessDate                  : 2026:11:18 17:23:06+03:00
+[System]        FileInodeChangeDate             : 2026:11:18 16:39:30+03:00
+[System]        FilePermissions                 : -rw-r--r--
+[File]          FileType                        : JPEG
+[File]          FileTypeExtension               : jpg
+[File]          MIMEType                        : image/jpeg
+[File]          ExifByteOrder                   : Big-endian (Motorola, MM)
+[File]          ImageWidth                      : 800
+[File]          ImageHeight                     : 600
+[File]          EncodingProcess                 : Baseline DCT, Huffman coding
+[File]          BitsPerSample                   : 8
+[File]          ColorComponents                 : 3
+[File]          YCbCrSubSampling                : YCbCr4:2:0 (2 2)
+[JFIF]          JFIFVersion                     : 1.01
+[JFIF]          ResolutionUnit                  : None
+[JFIF]          XResolution                     : 1
+[JFIF]          YResolution                     : 1
+[IFD0]          ImageDescription                : Sлужебная фотография
+[IFD0]          Make                            : Canon
+[IFD0]          Model                           : Canon EOS R5
+[IFD0]          XResolution                     : 1
+[IFD0]          YResolution                     : 1
+[IFD0]          ResolutionUnit                  : None
+[IFD0]          Software                        : Adobe Photoshop 25.0
+[IFD0]          ModifyDate                      : 2024:09:01 09:15:00
+[IFD0]          Artist                          : Иванов Иван Иванович
+[IFD0]          YCbCrPositioning                : Centered
+[IFD0]          Copyright                       : (c) 2026 Kiber-HiH
+[IFD0]          XPComment                       : Внутренний комментарий заказчика
+[ExifIFD]       ExifVersion                     : 0232
+[ExifIFD]       DateTimeOriginal                : 2024:07:15 14:32:11
+[ExifIFD]       CreateDate                      : 2024:07:15 14:32:11
+[ExifIFD]       ComponentsConfiguration         : Y, Cb, Cr, -
+[ExifIFD]       ColorSpace                      : Uncalibrated
+[ExifIFD]       SerialNumber                    : CN1234567890
+[ExifIFD]       LensModel                       : RF24-70mm F2.8 L IS USM
+[GPS]           GPSVersionID                    : 2.3.0.0
+[GPS]           GPSLatitudeRef                  : North
+[GPS]           GPSLatitude                     : 55 deg 45' 20.97"
+[GPS]           GPSLongitudeRef                 : East
+[GPS]           GPSLongitude                    : 37 deg 37' 2.28"
+[GPS]           GPSAltitudeRef                  : Above Sea Level
+[GPS]           GPSAltitude                     : 156.5 m
+[GPS]           GPSTimeStamp                    : 11:32:11
+[GPS]           GPSDateStamp                    : 2024:07:15
+[XMP-x]         XMPToolkit                      : Image::ExifTool 13.55
+[XMP-dc]        Creator                         : Иванов Иван Иванович
+[XMP-dc]        Description                     : Служебная фотография объекта, тестовый кадр
+[XMP-dc]        Rights                          : (c) 2026 ООО "Кибер-ХиХ"
+[XMP-xmp]       CreateDate                      : 2024:07:15 14:32:11
+[XMP-xmp]       CreatorTool                     : Adobe Photoshop 25.0 (Macintosh)
+[XMP-xmp]       ModifyDate                      : 2024:09:01 09:15:00
+[Composite]     ImageSize                       : 800x600
+[Composite]     Megapixels                      : 0.480
+[Composite]     GPSAltitude                     : 156.5 m Above Sea Level
+[Composite]     GPSDateTime                     : 2024:07:15 11:32:11Z
+[Composite]     GPSLatitude                     : 55 deg 45' 20.97" N
+[Composite]     GPSLongitude                    : 37 deg 37' 2.28" E
+[Composite]     GPSPosition                     : 55 deg 45' 20.97" N, 37 deg 37' 2.28" E
+[Composite]     LensID                          : RF24-70mm F2.8 L IS USM

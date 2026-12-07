@@ -1,0 +1,235 @@
+{
+ "dir": "/Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata/_ref_cleaned",
+ "returncode": 0,
+ "violations_total": 0,
+ "results": [
+  {
+   "file": "01_jpg_full.jpg",
+   "size": 150563,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 20,
+    "file_type": "JPEG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 800x600 RGB JPEG; sips: ок 800x600",
+    "source_size": 154949,
+    "result_size": 150563
+   }
+  },
+  {
+   "file": "02_jpg_clean.jpg",
+   "size": 144845,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 20,
+    "file_type": "JPEG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 800x600 RGB JPEG; sips: ок 800x600",
+    "source_size": 144845,
+    "result_size": 144845
+   }
+  },
+  {
+   "file": "03_png_text.png",
+   "size": 5731,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 21,
+    "file_type": "PNG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 640x480 RGB PNG; sips: ок 640x480",
+    "source_size": 6069,
+    "result_size": 5731
+   }
+  },
+  {
+   "file": "04_png_clean.png",
+   "size": 5731,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 21,
+    "file_type": "PNG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 640x480 RGB PNG; sips: ок 640x480",
+    "source_size": 5731,
+    "result_size": 5731
+   }
+  },
+  {
+   "file": "05_pdf_full.pdf",
+   "size": 1242,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 15,
+    "file_type": "PDF",
+    "opens": true,
+    "opens_note": "pypdf: страниц=2, текста=204 симв.",
+    "attachments": {},
+    "source_size": 3714,
+    "result_size": 1242
+   }
+  },
+  {
+   "file": "06_pdf_clean.pdf",
+   "size": 1242,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 15,
+    "file_type": "PDF",
+    "opens": true,
+    "opens_note": "pypdf: страниц=2, текста=204 симв.",
+    "attachments": {},
+    "source_size": 1242,
+    "result_size": 1242
+   }
+  },
+  {
+   "file": "07_pdf_embedded.pdf",
+   "size": 1826,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 15,
+    "file_type": "PDF",
+    "opens": true,
+    "opens_note": "pypdf: страниц=2, текста=204 симв.",
+    "attachments": {
+     "secret_note.txt": 208
+    },
+    "source_size": 4563,
+    "result_size": 1826
+   }
+  },
+  {
+   "file": "08a_jpg_empty_artist.jpg",
+   "size": 144845,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 20,
+    "file_type": "JPEG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 800x600 RGB JPEG; sips: ок 800x600",
+    "source_size": 145007,
+    "result_size": 144845
+   }
+  },
+  {
+   "file": "08b_jpg_space_artist.jpg",
+   "size": 144845,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 20,
+    "file_type": "JPEG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 800x600 RGB JPEG; sips: ок 800x600",
+    "source_size": 145007,
+    "result_size": 144845
+   }
+  },
+  {
+   "file": "09_jpg_gps_two_places.jpg",
+   "size": 144845,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 20,
+    "file_type": "JPEG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 800x600 RGB JPEG; sips: ок 800x600",
+    "source_size": 147969,
+    "result_size": 144845
+   }
+  },
+  {
+   "file": "10_jpg_xmp_only.jpg",
+   "size": 144845,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 20,
+    "file_type": "JPEG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 800x600 RGB JPEG; sips: ок 800x600",
+    "source_size": 146026,
+    "result_size": 144845
+   }
+  },
+  {
+   "file": "11_jpg_20mb_exact.jpg",
+   "size": 150563,
+   "ok": true,
+   "violations": [],
+   "warnings": [],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 20,
+    "file_type": "JPEG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 800x600 RGB JPEG; sips: ок 800x600",
+    "source_size": 20971520,
+    "result_size": 150563
+   }
+  },
+  {
+   "file": "12_jpg_20mb_plus.jpg",
+   "size": 150563,
+   "ok": true,
+   "violations": [],
+   "warnings": [
+    "исходник был 20972544 байт (> 20 МиБ) — по ТЗ он должен быть отклонён до очистки; его наличие в каталоге результатов проверяет напарник"
+   ],
+   "facts": {
+    "exiftool_rc": 0,
+    "exiftool_stderr": "",
+    "exiftool_tags": 20,
+    "file_type": "JPEG",
+    "opens": true,
+    "opens_note": "Pillow: ок, 800x600 RGB JPEG; sips: ок 800x600",
+    "source_size": 20972544,
+    "result_size": 150563
+   }
+  }
+ ]
+}

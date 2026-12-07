@@ -1,0 +1,169 @@
+файл                                 размер  откр.  поля   примечание
+----------------------------------------------------------------------------------------------------
+01_jpg_full.jpg                      154949  да     ТЕЧКА  800x600 RGB
+    ! IFD0:ImageDescription=Служебная фотография объекта, тестовый кадр
+    ! IFD0:Make=Canon
+    ! IFD0:Model=Canon EOS R5
+    ! IFD0:Software=Adobe Photoshop 25.0
+    ! IFD0:ModifyDate=2024:09:01 09:15:00
+    ! IFD0:Artist=Иванов Иван Иванович
+    ! IFD0:Copyright=(c) 2026 Kiber-HiH
+    ! IFD0:XPComment=Внутренний комментарий заказчика
+    ! ExifIFD:DateTimeOriginal=2024:07:15 14:32:11
+    ! ExifIFD:CreateDate=2024:07:15 14:32:11
+    ! ExifIFD:SerialNumber=CN1234567890
+    ! ExifIFD:LensModel=RF24-70mm F2.8 L IS USM
+    ! GPS:GPSLatitude=55 deg 45' 20.97"
+    ! GPS:GPSLongitude=37 deg 37' 2.28"
+    ! GPS:GPSAltitude=156.5 m
+    ! GPS:GPSTimeStamp=11:32:11
+    ! GPS:GPSDateStamp=2024:07:15
+    ! XMP-dc:Creator=Иванов Иван Иванович
+    ! XMP-dc:Description=Служебная фотография объекта, тестовый кадр
+    ! XMP-dc:Rights=(c) 2026 ООО "Кибер-ХиХ"
+    ! XMP-xmp:CreateDate=2024:07:15 14:32:11
+    ! XMP-xmp:CreatorTool=Adobe Photoshop 25.0 (Macintosh)
+    ! XMP-xmp:ModifyDate=2024:09:01 09:15:00
+    ! Composite:GPSAltitude=156.5 m Above Sea Level
+    ! Composite:GPSLatitude=55 deg 45' 20.97" N
+    ! Composite:GPSLongitude=37 deg 37' 2.28" E
+02_jpg_clean.jpg                     144845  да     чисто  800x600 RGB
+03_png_text.png                        6069  да     ТЕЧКА  640x480 RGB
+    ! PNG:Author=Петров Пётр Петрович
+    ! PNG:Copyright=(c) 2026 Kiber-HiH
+    ! PNG:Description=Скриншот интерфейса личного кабинета
+    ! PNG:Software=GIMP 2.10.36
+04_png_clean.png                       5731  да     чисто  640x480 RGB
+05_pdf_full.pdf                        3714  да     ТЕЧКА  страниц=2, текста=205 симв.
+    ! PDF:Author=Сидоров Сидор Сидорович
+    ! PDF:Creator=Microsoft Word 2021
+    ! PDF:Keywords=['договор', 'тест', 'конфиденциально']
+    ! PDF:Producer=Adobe Acrobat Pro 24.1
+    ! PDF:Subject=Служебный PDF для проверки очистки метаданных
+    ! PDF:Title=Договор оказания услуг № 42-ТЕСТ
+    ! XMP-dc:Title=Договор оказания услуг № 42-ТЕСТ
+    ! XMP-dc:Creator=Сидоров Сидор Сидорович
+    ! XMP-dc:Description=Служебный PDF для проверки очистки метаданных
+    ! XMP-pdf:Keywords=договор, тест, конфиденциально
+    ! XMP-xmp:CreatorTool=Microsoft Word 2021
+06_pdf_clean.pdf                       1242  да     чисто  страниц=2, текста=205 симв.
+07_pdf_embedded.pdf                    4563  да     ТЕЧКА  страниц=2, текста=205 симв.
+    ! PDF:Author=Сидоров Сидор Сидорович
+    ! PDF:Creator=Microsoft Word 2021
+    ! PDF:Keywords=['договор', 'тест', 'конфиденциально']
+    ! PDF:Producer=Adobe Acrobat Pro 24.1
+    ! PDF:Subject=Служебный PDF для проверки очистки метаданных
+    ! PDF:Title=Договор оказания услуг № 42-ТЕСТ
+    ! XMP-dc:Title=Договор оказания услуг № 42-ТЕСТ
+    ! XMP-dc:Creator=Сидоров Сидор Сидорович
+    ! XMP-dc:Description=Служебный PDF для проверки очистки метаданных
+    ! XMP-pdf:Keywords=договор, тест, конфиденциально
+    ! XMP-xmp:CreatorTool=Microsoft Word 2021
+    вложения целы: {'secret_note.txt': 208}
+08a_jpg_empty_artist.jpg             145007  да     ТЕЧКА  800x600 RGB
+    ! IFD0:Make=Canon
+    ! IFD0:Model=Canon EOS R5
+08b_jpg_space_artist.jpg             145007  да     ТЕЧКА  800x600 RGB
+    ! IFD0:Make=Canon
+    ! IFD0:Model=Canon EOS R5
+09_jpg_gps_two_places.jpg            147969  да     ТЕЧКА  800x600 RGB
+    ! GPS:GPSLatitude=55 deg 45' 20.97"
+    ! GPS:GPSLongitude=37 deg 37' 2.28"
+    ! XMP-exif:GPSLatitude=59 deg 56' 3.41" N
+    ! XMP-exif:GPSLongitude=30 deg 20' 6.35" E
+    ! Composite:GPSLatitude=55 deg 45' 20.97" N
+    ! Composite:GPSLongitude=37 deg 37' 2.28" E
+10_jpg_xmp_only.jpg                  146026  да     ТЕЧКА  800x600 RGB
+    ! XMP-dc:Creator=XMP-Only Автор
+    ! XMP-dc:Rights=(c) 2026 XMP Only Ltd
+    ! XMP-dc:Description=Метаданные только в XMP-пакете
+    ! XMP-xmp:CreatorTool=XMP-Only Writer 2.0
+    ! XMP-xmp:CreateDate=2024:07:15 14:32:11+03:00
+    ! XMP-xmp:ModifyDate=2024:09:01 09:15:00+03:00
+    ! XMP-exif:GPSLatitude=55 deg 45' 20.98" N
+    ! XMP-exif:GPSLongitude=37 deg 37' 2.28" E
+11_jpg_20mb_exact.jpg              20971520  да     ТЕЧКА  800x600 RGB
+    ! IFD0:ImageDescription=Служебная фотография объекта, тестовый кадр
+    ! IFD0:Make=Canon
+    ! IFD0:Model=Canon EOS R5
+    ! IFD0:Software=Adobe Photoshop 25.0
+    ! IFD0:ModifyDate=2024:09:01 09:15:00
+    ! IFD0:Artist=Иванов Иван Иванович
+    ! IFD0:Copyright=(c) 2026 Kiber-HiH
+    ! IFD0:XPComment=Внутренний комментарий заказчика
+    ! ExifIFD:DateTimeOriginal=2024:07:15 14:32:11
+    ! ExifIFD:CreateDate=2024:07:15 14:32:11
+    ! ExifIFD:SerialNumber=CN1234567890
+    ! ExifIFD:LensModel=RF24-70mm F2.8 L IS USM
+    ! GPS:GPSLatitude=55 deg 45' 20.97"
+    ! GPS:GPSLongitude=37 deg 37' 2.28"
+    ! GPS:GPSAltitude=156.5 m
+    ! GPS:GPSTimeStamp=11:32:11
+    ! GPS:GPSDateStamp=2024:07:15
+    ! XMP-dc:Creator=Иванов Иван Иванович
+    ! XMP-dc:Description=Служебная фотография объекта, тестовый кадр
+    ! XMP-dc:Rights=(c) 2026 ООО "Кибер-ХиХ"
+    ! XMP-xmp:CreateDate=2024:07:15 14:32:11
+    ! XMP-xmp:CreatorTool=Adobe Photoshop 25.0 (Macintosh)
+    ! XMP-xmp:ModifyDate=2024:09:01 09:15:00
+    ! Composite:GPSAltitude=156.5 m Above Sea Level
+    ! Composite:GPSLatitude=55 deg 45' 20.97" N
+    ! Composite:GPSLongitude=37 deg 37' 2.28" E
+12_jpg_20mb_plus.jpg               20972544  да     ТЕЧКА  800x600 RGB
+    ! IFD0:ImageDescription=Служебная фотография объекта, тестовый кадр
+    ! IFD0:Make=Canon
+    ! IFD0:Model=Canon EOS R5
+    ! IFD0:Software=Adobe Photoshop 25.0
+    ! IFD0:ModifyDate=2024:09:01 09:15:00
+    ! IFD0:Artist=Иванов Иван Иванович
+    ! IFD0:Copyright=(c) 2026 Kiber-HiH
+    ! IFD0:XPComment=Внутренний комментарий заказчика
+    ! ExifIFD:DateTimeOriginal=2024:07:15 14:32:11
+    ! ExifIFD:CreateDate=2024:07:15 14:32:11
+    ! ExifIFD:SerialNumber=CN1234567890
+    ! ExifIFD:LensModel=RF24-70mm F2.8 L IS USM
+    ! GPS:GPSLatitude=55 deg 45' 20.97"
+    ! GPS:GPSLongitude=37 deg 37' 2.28"
+    ! GPS:GPSAltitude=156.5 m
+    ! GPS:GPSTimeStamp=11:32:11
+    ! GPS:GPSDateStamp=2024:07:15
+    ! XMP-dc:Creator=Иванов Иван Иванович
+    ! XMP-dc:Description=Служебная фотография объекта, тестовый кадр
+    ! XMP-dc:Rights=(c) 2026 ООО "Кибер-ХиХ"
+    ! XMP-xmp:CreateDate=2024:07:15 14:32:11
+    ! XMP-xmp:CreatorTool=Adobe Photoshop 25.0 (Macintosh)
+    ! XMP-xmp:ModifyDate=2024:09:01 09:15:00
+    ! Composite:GPSAltitude=156.5 m Above Sea Level
+    ! Composite:GPSLatitude=55 deg 45' 20.97" N
+    ! Composite:GPSLongitude=37 deg 37' 2.28" E
+14_empty.jpg                              0  НЕТ    чисто  UnidentifiedImageError: cannot identify image file '/Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata/14_empty.jpg'
+15_truncated.jpg                      51635  НЕТ    ТЕЧКА  OSError: image file is truncated (32 bytes not processed)
+    ! IFD0:ImageDescription=Sлужебная фотография
+    ! IFD0:Make=Canon
+    ! IFD0:Model=Canon EOS R5
+    ! IFD0:Software=Adobe Photoshop 25.0
+    ! IFD0:ModifyDate=2024:09:01 09:15:00
+    ! IFD0:Artist=Иванов Иван Иванович
+    ! IFD0:Copyright=(c) 2026 Kiber-HiH
+    ! IFD0:XPComment=Внутренний комментарий заказчика
+    ! ExifIFD:DateTimeOriginal=2024:07:15 14:32:11
+    ! ExifIFD:CreateDate=2024:07:15 14:32:11
+    ! ExifIFD:SerialNumber=CN1234567890
+    ! ExifIFD:LensModel=RF24-70mm F2.8 L IS USM
+    ! GPS:GPSLatitude=55 deg 45' 20.97"
+    ! GPS:GPSLongitude=37 deg 37' 2.28"
+    ! GPS:GPSAltitude=156.5 m
+    ! GPS:GPSTimeStamp=11:32:11
+    ! GPS:GPSDateStamp=2024:07:15
+    ! XMP-dc:Creator=Иванов Иван Иванович
+    ! XMP-dc:Description=Служебная фотография объекта, тестовый кадр
+    ! XMP-dc:Rights=(c) 2026 ООО "Кибер-ХиХ"
+    ! XMP-xmp:CreateDate=2024:07:15 14:32:11
+    ! XMP-xmp:CreatorTool=Adobe Photoshop 25.0 (Macintosh)
+    ! XMP-xmp:ModifyDate=2024:09:01 09:15:00
+    ! Composite:GPSAltitude=156.5 m Above Sea Level
+    ! Composite:GPSLatitude=55 deg 45' 20.97" N
+    ! Composite:GPSLongitude=37 deg 37' 2.28" E
+16_corrupt.jpg                         4107  НЕТ    чисто  UnidentifiedImageError: cannot identify image file '/Users/hryshutsinamail.ru/.hermes/cache/scratch/kiber_testdata/16_corrupt.jpg'
+----------------------------------------------------------------------------------------------------
+ИТОГО: файлов 16, провалов 13
