@@ -42,19 +42,6 @@ def multipart(name: str, data: bytes) -> tuple[bytes, str]:
     tail = f'\r\n--{boundary}--\r\n'.encode('ascii')
     return (head + data + tail, f'multipart/form-data; boundary={boundary}')
 
-@pytest.fixture()
-def server(tmp_path):
-    tmp_root = tmp_path / 'tmp'
-    instance = create_server('127.0.0.1', 0, str(tmp_root))
-    thread = threading.Thread(target=instance.serve_forever, daemon=True)
-    thread.start()
-    try:
-        yield (instance, instance.server_address[1], tmp_root)
-    finally:
-        instance.shutdown()
-        instance.server_close()
-        thread.join(timeout=5)
-
 def post(port: int, path: str, body: bytes, content_type: str) -> tuple[int, dict, bytes]:
     connection = http.client.HTTPConnection('127.0.0.1', port, timeout=120)
     try:

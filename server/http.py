@@ -13,6 +13,8 @@ from .config import ALLOWED_FORMATS, MAX_UPLOAD_BYTES, MIMETYPES, MULTIPART_OVER
 from .storage import ID_PATTERN, Store
 LOG = logging.getLogger('kiber_hih.server')
 RESULT_ROUTE = re.compile('/result/([0-9a-f]{32})')
+WEB_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web'))
+STATIC_ROUTES = {'/': ('index.html', 'text/html; charset=utf-8'), '/index.html': ('index.html', 'text/html; charset=utf-8'), '/docs.html': ('docs.html', 'text/html; charset=utf-8'), '/faq.html': ('faq.html', 'text/html; charset=utf-8'), '/about.html': ('about.html', 'text/html; charset=utf-8'), '/app.js': ('app.js', 'application/javascript; charset=utf-8'), '/styles.css': ('styles.css', 'text/css; charset=utf-8'), '/logo.png': ('logo.png', 'image/png'), '/favicon.png': ('favicon.png', 'image/png'), '/apple-touch-icon.png': ('apple-touch-icon.png', 'image/png')}
 
 class ApiError(Exception):
 
@@ -86,10 +88,13 @@ class Handler(BaseHTTPRequestHandler):
             if match and method in ('GET', 'HEAD'):
                 self._result(match.group(1), method)
                 return
-            if path in ('/', '/health') and method in ('GET', 'HEAD'):
+            if path == '/health' and method in ('GET', 'HEAD'):
                 self._health(method)
                 return
-            if path in ('/upload',) or RESULT_ROUTE.fullmatch(path) or path in ('/', '/health'):
+            if path in STATIC_ROUTES and method in ('GET', 'HEAD'):
+                self._static(STATIC_ROUTES[path], method)
+                return
+            if path == '/upload' or path in STATIC_ROUTES or path == '/health' or RESULT_ROUTE.fullmatch(path):
                 raise ApiError(405, 'method_not_allowed', f'{method} is not allowed for {path}')
             raise ApiError(404, 'not_found', f'no route for {path}')
         except ApiError as exc:
@@ -169,6 +174,22 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(blob)))
         self.send_header('Content-Disposition', disposition)
         self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.end_headers()
+        if method != 'HEAD':
+            self.wfile.write(blob)
+
+    def _static(self, spec: tuple[str, str], method: str) -> None:
+        name, content_type = spec
+        path = os.path.join(WEB_ROOT, name)
+        if not os.path.isfile(path):
+            raise ApiError(404, 'not_found', f'no static file {name}')
+        with open(path, 'rb') as handle:
+            blob = handle.read()
+        self.send_response(200)
+        self.send_header('Content-Type', content_type)
+        self.send_header('Content-Length', str(len(blob)))
+        self.send_header('Cache-Control', 'no-cache')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.end_headers()
         if method != 'HEAD':
